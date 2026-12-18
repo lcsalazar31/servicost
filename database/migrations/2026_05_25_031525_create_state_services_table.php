@@ -14,8 +14,12 @@ return new class extends Migration
         Schema::create('state_services', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('color')->default('ffffff'); // color de fondo
+            $table->string('text_color')->default('000000'); // color de texto
             $table->text('comment')->nullable();
             $table->integer('state')->default(1);
+            $table->integer('isVisible')->default(1);
+            $table->integer('user_id_visible')->nullable();
             $table->timestamps();
         });
     }

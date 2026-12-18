@@ -16,6 +16,11 @@ return new class extends Migration
             $table->string('name');
             $table->text('comment')->nullable();
             $table->integer('state')->default(1);
+            $table->integer('idType');
+            $table->decimal('price', 12, 2);
+            $table->decimal('price_tec', 12, 2);
+            $table->integer('isVisible')->default(1);
+            $table->integer('user_id_visible')->nullable();
             $table->timestamps();
         });
     }

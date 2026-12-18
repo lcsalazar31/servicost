@@ -1,123 +1,119 @@
 @extends('layouts.app')
 
 @section('content-head')
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.15/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+    <!-- Datatables css -->
+    <link href="{{ asset('src/plugins/datatables/responsive.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 
 @section('content')
 
-    <div class="modal modal-primary fade bs-modal-lg-primary" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel2" aria-hidden="true" style="display: none">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <form class="form-material" method="POST" action="{{ route('conf_typebuy_store') }}">
-                    {{ csrf_field() }}
-                    <div class="modal-header text-inverse">
-                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                            <h5 class="modal-title" id="myLargeModalLabel2">Agregar Informacion</h5>
-                    </div>
-                    <div class="modal-body" >
-                        <div class="row" style="padding: 20px;">
-                            <div class="col-lg-12">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input class="form-control" id="l30" placeholder="Por favor coloque un nombre" type="text" name="txtNombre" required>
-                                            <label for="l30">Nombre del Tipo de Compra</label>
-                                        </div>
+    <div class="content-page">
+        <!--  Modal para agregar -->
+            <div class="modal fade" id="add-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="myLargeModalLabel">Agregar Tipo de Compras</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form  method="POST" action="{{ route('conf_typebuy_store') }}">
+                            {{ csrf_field() }}  
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label">Nombre del Tipo de Compra</label>
+                                        <input type="text" class="form-control" placeholder="Coloque un nombre" id="txtNombre" name="txtNombre" required />
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <textarea class="form-control" id="l38" rows="3"  placeholder="Por favor coloque una observacion" name="txtObservacion"></textarea>
-                                            <label for="l38">Observacion</label>
-                                        </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Observacion</label>
+                                        <textarea class="form-control" id="l38" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacion"></textarea>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-success btn-rounded ripple text-left">Guardar</button> 
-                        <button type="button" class="btn btn-danger btn-rounded ripple text-left" data-dismiss="modal">Cerrar</button>
-                    </div>
-                </form>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
             </div>
-        </div>
-    </div>
-    <div class="modal modal-primary fade bs-modal-lg-primary-edit" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel2" aria-hidden="true" style="display: none">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <form class="form-material" method="POST" action="{{ route('conf_typebuy_update') }}">
-                    {{ csrf_field() }}
-                    <div class="modal-header text-inverse">
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                        <h5 class="modal-title" id="myLargeModalLabel2">Editar Informacion</h5>
-                    </div>
-                    <div class="modal-body" >
-                        <div class="row" style="padding: 20px;">
-                            <div class="col-lg-12">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input type="hidden" name="txtIdE" id="txtIdE" required>
-                                            <input class="form-control" placeholder="Por favor coloque un nombre" type="text" name="txtNombreE" id="txtNombreE" required>
-                                            <label>Nombre del Tipo de Compra</label>
-                                        </div>
+        <!-- /.modal -->
+        <!--  Modal para editar -->
+            <div class="modal fade" id="edit-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="myLargeModalLabel">Editar Tipo de Compra</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form  method="POST" action="{{ route('conf_typebuy_update') }}">
+                            {{ csrf_field() }}
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="txtIdE" id="txtIdE" required>
+                                        <label class="form-label">Nombre del Tipo de Compra</label>
+                                        <input type="text" class="form-control" placeholder="Coloque un nombre" name="txtNombreE" id="txtNombreE" required />
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <textarea class="form-control" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacionE" id="txtObservacionE"></textarea>
-                                            <label>Observacion</label>
-                                        </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Observacion</label>
+                                        <textarea class="form-control" id="l38" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacionE" id="txtObservacionE"></textarea>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-success btn-rounded ripple text-left">Guardar</button> 
-                        <button type="button" class="btn btn-danger btn-rounded ripple text-left" data-dismiss="modal">Cerrar</button>
-                    </div>
-                </form>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
             </div>
-        </div>
-    </div>
+        <!-- /.modal -->
+     
+        <div class="container-fluid">
+            <div class="page-title-head d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <h4 class="page-main-title m-0">Tipos de Compras</h4>
+                </div>
 
-     <main class="main-wrapper clearfix">
-        <div class="row page-title clearfix">
-            <div class="page-title-left">
-                <p class="page-title-description mr-0 d-none d-md-inline-block">Configuración / </p>
-                <p class="page-title-description mr-0 d-none d-md-inline-block">Compra / </p>
-                <p class="page-title-description mr-0 d-none d-md-inline-block">Tipos de Compras</p>
+                <div class="text-end">
+                    <ol class="breadcrumb m-0 py-0">
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Configuración</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Compras</a></li>
+                        <li class="breadcrumb-item active">Tipos de Compras</li>
+                    </ol>
+                </div>
             </div>
-            <div class="page-title-right d-none d-sm-inline-flex">
-                <ol class="breadcrumb">
-                    <button data-toggle="modal" data-target=".bs-modal-lg-primary" type="button" class="btn btn-sm btn-twitter ripple"><i class="social-icons list-icon">addme</i> Nueva Compra</button>
-                </ol>
-            </div>
-        </div>
-        <!-- =================================== -->
-        <!-- Different data widgets ============ -->
-        <!-- =================================== -->
-        <div class="widget-list">
+
             <div class="row">
-                <div class="col-md-12 widget-holder">
-                    <div class="widget-bg">
-                        <div class="widget-heading clearfix">
-                            <h5>Listado de Tipos de Compras</h5>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header justify-content-between">
+                            <h4 class="card-title">Listado de Tipos de Compras</h4>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-modal">
+                                <i data-lucide="plus" class="bi align-middle fs-lg"></i> Nuevo
+                            </button>
                         </div>
-                        <!-- /.widget-heading -->
-                        <div class="widget-body clearfix">
-                            <table id="datatable" class="table table-sm table-responsive table-bordered">
-                                <thead>
-                                    <tr class="thead-inverse bg-primary">
-                                        <th class="text-center" width="100">ID</th>
-                                        <th>NOMBRE</th>
-                                        <th class="text-center" width="100">ESTADO</th>
-                                        <th class="text-center" width="150">ACCION</th>
+
+                        <div class="card-body">
+                            <!--<div class="alert alert-warning alert-dismissible fade show mb-4" role="alert">
+                                <strong>Note:</strong>
+                                This is a jQuery-based plugin, so you need to include jQuery for it to work.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>-->
+                            <table data-tables="basic" class="table table-bordered dt-responsive align-middle mb-0">
+                                <thead class="thead-sm text-uppercase fs-xxs">
+                                    <tr>
+                                        <th class="text-center" width="100">Id</th>
+                                        <th>Nombre</th>
+                                        <th class="text-center" width="100">Estado</th>
+                                        <th class="text-center" width="100">Accion</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -129,19 +125,21 @@
                                             <td>{{ $data->name }}</td>
                                             <td class="text-center">
                                                 @if($data->state == 1)
-                                                    <span class="badge badge-success py-1 px-2">Activo</span>
+                                                    <span class="badge badge-label badge-soft-success">Activo</span>
                                                 @else
-                                                    <span class="badge badge-info py-1 px-2">Inactivo</span>
+                                                    <span class="badge badge-label badge-soft-danger">Inactivo</span>
                                                 @endif
                                             </td>
                                             <td class="text-center">
-                                                <button class="btn btn-circle btn-sm btn-outline-primary" onclick="getData({{$data->id}})" data-toggle="modal" data-target=".bs-modal-lg-primary-edit"><i class="material-icons md-18">mode_edit</i></button>
-                                                <button class="btn btn-circle btn-sm btn-outline-danger" onclick="deleteData({{$data->id}})"><i class="material-icons md-18">clear</i></button>
-                                                @if($data->state == 1)
-                                                    <button class="btn btn-circle btn-sm btn-outline-info" onclick="disableData({{$data->id}},2)"><i class="fa fa-thumbs-o-down"></i></button>
-                                                @else
-                                                    <button class="btn btn-circle btn-sm btn-outline-success" onclick="disableData({{$data->id}},1)"><i class="fa fa-thumbs-o-up"></i></button>
-                                                @endif
+                                                <div class="d-flex justify-content-center gap-1">
+                                                    @if($data->state == 1)
+                                                        <a data-bs-placement="top" title="Editar" onclick="getData({{$data->id}})" class="text-primary cursor_pointer" data-bs-toggle="modal" data-bs-target="#edit-modal"> <i class="fa-regular fa-pen-to-square"></i> </a>
+                                                        <a data-bs-placement="top" title="Desactivar" onclick="disableData({{$data->id}},2)" class="text-danger cursor_pointer"> <i class="fa-regular fa-thumbs-down"></i> </a>
+                                                    @else
+                                                        <a data-bs-placement="top" title="Eliminar" onclick="deleteData({{$data->id}})" class="text-danger cursor_pointer"> <i class="fa-solid fa-trash-can"></i> </a>
+                                                        <a data-bs-placement="top" title="Activar" onclick="disableData({{$data->id}},1)" class="text-success cursor_pointer"> <i class="fa-regular fa-thumbs-up"></i> </a>
+                                                    @endif
+                                                </div>
                                             </td>
                                             <form id="form_delete_{{ $data->id }}" method="POST" action="{{ route('conf_typebuy_delete') }}">
                                                 {{ csrf_field() }}
@@ -157,20 +155,30 @@
                                 </tbody>
                             </table>
                         </div>
-                        <!-- /.widget-body -->
+                        <!-- end card-body-->
                     </div>
-                    <!-- /.widget-bg -->
+                    <!-- end card-->
                 </div>
-                <!-- /.widget-holder -->
             </div>
-            <!-- /.row -->
         </div>
-        <!-- /.widget-list -->
-    </main>
+        <!-- container -->
+
+    </div>
+        
 @endsection
 
 @section('content-script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.15/js/jquery.dataTables.min.js"></script>
+    <!-- Jquery for Datatables-->
+    <script src="{{ asset('src/plugins/jquery/jquery.min.js') }}"></script>
+
+    <!-- Datatables js -->
+    <script src="{{ asset('src/plugins/datatables/dataTables.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/dataTables.bootstrap5.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/dataTables.responsive.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/responsive.bootstrap5.min.js') }}"></script>
+
+    <!-- Page js -->
+    <script src="{{ asset('src/js/pages/datatables-basic.js') }}"></script>
 
     <script type="text/javascript">
         document.getElementById("li_inicio").classList.remove("active");
@@ -227,7 +235,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     Swal.fire({
-                        title: "Cambiado!",
+                        title: "Completado!",
                         icon: "success"
                     });
                     $('#txtIdState'+id).val(est);

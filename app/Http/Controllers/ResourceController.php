@@ -9,7 +9,7 @@ class ResourceController extends Controller
 {
     public function __construct(){ $this->middleware('auth'); }
     public function index(){
-        $datas =  Resource::all();
+        $datas =  Resource::where('isVisible',1)->get();
         return view('configuration.resource', compact('datas'));
     }
     public function store(Request $request){   
@@ -43,7 +43,9 @@ class ResourceController extends Controller
     public function destroy(Request $request){
         $id = $request->txtIdD;
         $data = Resource::find($id);
-        $data->delete();
+        $data->isVisible = 0;
+        $data->user_id_visible = auth()->user()->id;
+        $data->save();
         return redirect()->route('conf_resource_inicio')->with('flash','Dato eliminado con exito');
     }
     public function change(Request $request){

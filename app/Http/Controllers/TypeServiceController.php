@@ -10,8 +10,8 @@ class TypeServiceController extends Controller
     public function __construct(){ $this->middleware('auth'); }
     
     public function index(){
-        $datas =  TypeService::all();
-        return view('configuration.typeservice.typeservice', compact('datas'));
+        $datas =  TypeService::where('isVisible',1)->get();
+        return view('configuration.typeservice', compact('datas'));
     }
     public function store(Request $request){   
         $data = new TypeService();
@@ -32,7 +32,10 @@ class TypeServiceController extends Controller
     public function destroy(Request $request){
         $id = $request->txtIdD;
         $data = TypeService::find($id);
-        $data->delete();
+        $data->isVisible = 0;
+        $data->user_id_visible = auth()->user()->id;
+        $data->save();
+        //$data->delete();
         return redirect()->route('conf_typeservice_inicio')->with('flash','Dato eliminado con exito');
     }
     public function change(Request $request){

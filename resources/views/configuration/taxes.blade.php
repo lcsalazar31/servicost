@@ -1,278 +1,283 @@
 @extends('layouts.app')
 
 @section('content-head')
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.15/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+    <!-- Datatables css -->
+    <link href="{{ asset('src/plugins/datatables/responsive.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 
 @section('content')
 
-    <div class="modal modal-primary fade bs-modal-lg-primary" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel2" aria-hidden="true" style="display: none">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <form class="form-material" method="POST" action="{{ route('conf_taxe_store') }}">
-                    {{ csrf_field() }}
-                    <div class="modal-header text-inverse">
-                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                            <h5 class="modal-title" id="myLargeModalLabel2">Agregar Informacion</h5>
-                    </div>
-                    <div class="modal-body" >
-                        <div class="row" style="padding: 20px;">
-                            <div class="col-lg-12">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input class="form-control" id="l30" placeholder="Por favor coloque un nombre" type="text" name="txtNombre" required>
-                                            <label for="l30">Nombre del Impuesto</label>
-                                        </div>
+    <div class="content-page">
+        <!--  Modal para agregar un impuesto -->
+            <div class="modal fade" id="add-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="myLargeModalLabel">Agregar Impuesto</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form  method="POST" action="{{ route('conf_taxe_store') }}">
+                            {{ csrf_field() }}
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label">Nombre del Impuesto</label>
+                                        <input type="text" class="form-control" placeholder="Coloque un nombre" id="txtNombre" name="txtNombre" required />
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input class="form-control" id="l30" placeholder="Por favor coloque el porcentaje" type="number" name="txtPorcentaje" required min="0" max="50">
-                                            <label for="l30">Porcentaje del Impuesto</label>
-                                        </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Porcentaje del Impuesto</label>
+                                        <input type="number" class="form-control" placeholder="%" id="txtPorcentaje" name="txtPorcentaje" required min="0" max="50" />
                                     </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoImpuesto" placeholder="Seleccione" required>
-                                                <option></option>
-                                                <option value="1">1. Servicio</option>
-                                                <option value="2">2. Factura</option>
-                                                <option value="3">3. Adicional</option>
-                                                <option value="4">4. Compra</option>
-                                            </select>
-                                            <label>Tipo de Impuesto</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Impuesto</label>
+                                        <select class="form-control" name="txtTipoImpuesto" placeholder="Seleccione" required>
+                                            <option value=""> Seleccione </option>
+                                            <option value="1">1. Servicio</option>
+                                            <option value="2">2. Factura</option>
+                                            <option value="3">3. Adicional</option>
+                                            <option value="4">4. Compra</option>
+                                            <option value="5">5. Transporte - Servicio</option>
+                                            <option value="6">6. Recurso - Servicio</option>
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoServicio" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeServ as $serv)
-                                                    <option value="{{ $serv->id }}">{{ $serv->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Servicio</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Servicio</label>
+                                        <select class="form-control" name="txtTipoServicio" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todos los Servicios </option>
+                                            @foreach($typeServ as $serv)
+                                                <option value="{{ $serv->id }}">{{ $serv->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoFactura" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeInvo as $invo)
-                                                    <option value="{{ $invo->id }}">{{ $invo->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Factura</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Factura</label>
+                                        <select class="form-control" name="txtTipoFactura" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todas las Facturas </option>
+                                            @foreach($typeInvo as $invo)
+                                                <option value="{{ $invo->id }}">{{ $invo->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoAdicional" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeAddi as $addi)
-                                                    <option value="{{ $addi->id }}">{{ $addi->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Adicional</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Compra</label>
+                                        <select class="form-control" name="txtTipoCompra" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todas las Compras </option>
+                                            @foreach($typeBuy as $buy)
+                                                <option value="{{ $buy->id }}">{{ $buy->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoCompra" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeBuy as $buy)
-                                                    <option value="{{ $buy->id }}">{{ $buy->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Compra</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Auto Retencion en Impuesto</label>
+                                        <select class="form-control" name="txtAutoRetenedor" placeholder="Seleccione">
+                                            <option value="0"> Seleccione </option>
+                                            @foreach($datas as $data)
+                                                <option value="{{ $data->id }}">
+                                                    @switch($data->typeTaxes)
+                                                        @case(1) Servicio @break
+                                                        @case(2) Factura @break
+                                                        @case(3) Adicional @break
+                                                        @case(4) Compra @break
+                                                        @case(5) Servicio Transportes @break
+                                                        @case(6) Servicio Recursos @break
+                                                    @endswitch
+                                                    - {{ $data->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <textarea class="form-control" id="l38" rows="3"  placeholder="Por favor coloque una observacion" name="txtObservacion"></textarea>
-                                            <label for="l38">Observacion</label>
-                                        </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Retencion en SubTotal</label>
+                                        <select class="form-control" name="txtRetencion" id="txtRetencion" placeholder="Seleccione">
+                                            <option value="1"> Si </option>
+                                            <option value="0"> No </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Restar en Utilidades</label>
+                                        <select class="form-control" name="txtUtilidades" id="txtUtilidades" placeholder="Seleccione">
+                                            <option value="1"> Si </option>
+                                            <option value="0"> No </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Observacion</label>
+                                        <textarea class="form-control" id="l38" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacion"></textarea>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-success btn-rounded ripple text-left">Guardar</button> 
-                        <button type="button" class="btn btn-danger btn-rounded ripple text-left" data-dismiss="modal">Cerrar</button>
-                    </div>
-                </form>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
             </div>
-        </div>
-    </div>
-
-    <div class="modal modal-primary fade bs-modal-lg-primary-edit" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel2" aria-hidden="true" style="display: none">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <form class="form-material" method="POST" action="{{ route('conf_taxe_update') }}">
-                    {{ csrf_field() }}
-                    <div class="modal-header text-inverse">
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                        <h5 class="modal-title" id="myLargeModalLabel2">Editar Informacion</h5>
-                    </div>
-                    <div class="modal-body" >
-                        <div class="row" style="padding: 20px;">
-                            <div class="col-lg-12">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input type="hidden" name="txtIdE" id="txtIdE" required>
-                                            <input class="form-control" placeholder="Por favor coloque un nombre" type="text" name="txtNombreE" id="txtNombreE" required>
-                                            <label>Nombre del Impuesto</label>
-                                        </div>
+        <!-- /.modal -->
+        <!--  Modal para editar un impuesto -->
+            <div class="modal fade" id="edit-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="myLargeModalLabel">Editar Impuesto</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form  method="POST" action="{{ route('conf_taxe_update') }}">
+                            {{ csrf_field() }}
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <input type="hidden" name="txtIdE" id="txtIdE" required>
+                                        <label class="form-label">Nombre del Impuesto</label>
+                                        <input type="text" class="form-control" placeholder="Coloque un nombre" name="txtNombreE" id="txtNombreE" required />
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <input class="form-control" placeholder="Por favor coloque el porcentaje" type="number" name="txtPorcentajeE" id="txtPorcentajeE" required >
-                                            <label for="l30">Porcentaje del Impuesto</label>
-                                        </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Porcentaje del Impuesto</label>
+                                        <input type="number" class="form-control" placeholder="%" id="txtPorcentajeE" name="txtPorcentajeE" required min="0" max="50" />
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoImpuestoE" id="txtTipoImpuestoE" placeholder="Seleccione" required>
-                                                <option></option>
-                                                <option value="1">1. Servicio</option>
-                                                <option value="2">2. Factura</option>
-                                                <option value="3">3. Adicional</option>
-                                                <option value="4">4. Compra</option>
-                                            </select>
-                                            <label>Tipo de Impuesto</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Impuesto</label>
+                                        <select class="form-control" name="txtTipoImpuestoE" id="txtTipoImpuestoE" placeholder="Seleccione" required readonly>
+                                            <option value=""> Seleccione </option>
+                                            <option value="1">1. Servicio</option>
+                                            <option value="2">2. Factura</option>
+                                            <option value="3">3. Adicional</option>
+                                            <option value="4">4. Compra</option>
+                                            <option value="5">5. Transporte - Servicio</option>
+                                            <option value="6">6. Recurso - Servicio</option>
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row display-none" id="divServicio">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoServicioE" id="txtTipoServicioE" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeServ as $serv)
-                                                    <option value="{{ $serv->id }}">{{ $serv->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Servicio</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Servicio</label>
+                                        <select class="form-control" name="txtTipoServicioE" id="txtTipoServicioE" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todos los Servicios </option>
+                                            @foreach($typeServ as $serv)
+                                                <option value="{{ $serv->id }}">{{ $serv->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row display-none" id="divFactura">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoFacturaE" id="txtTipoFacturaE" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeInvo as $invo)
-                                                    <option value="{{ $invo->id }}">{{ $invo->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Factura</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Factura</label>
+                                        <select class="form-control" name="txtTipoFacturaE" id="txtTipoFacturaE" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todas las Facturas </option>
+                                            @foreach($typeInvo as $invo)
+                                                <option value="{{ $invo->id }}">{{ $invo->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row display-none" id="divAdicional">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoAdicionalE" id="txtTipoAdicionalE" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeAddi as $addi)
-                                                    <option value="{{ $addi->id }}">{{ $addi->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Adicional</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Compra</label>
+                                        <select class="form-control" name="txtTipoCompraE" id="txtTipoCompraE" placeholder="Seleccione">
+                                            <option value=""> Seleccione </option>
+                                            <option value="-1"> Todas las Compras </option>
+                                            @foreach($typeBuy as $buy)
+                                                <option value="{{ $buy->id }}">{{ $buy->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row display-none" id="divCompra">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <select class="form-control" name="txtTipoCompraE" id="txtTipoCompraE" placeholder="Seleccione">
-                                                <option></option>
-                                                @foreach($typeBuy as $buy)
-                                                    <option value="{{ $buy->id }}">{{ $buy->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label>Tipo de Compra</label>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Auto Retencion en el Impuesto:</label>
+                                        <select class="form-control" name="txtAutoRetenedorE" id="txtAutoRetenedorE" placeholder="Seleccione">
+                                            <option value="0"> Seleccione </option>
+                                            @foreach($datas as $data)
+                                                <option value="{{ $data->id }}">
+                                                    @switch($data->typeTaxes)
+                                                        @case(1) Servicio @break
+                                                        @case(2) Factura @break
+                                                        @case(3) Adicional @break
+                                                        @case(4) Compra @break
+                                                        @case(5) Servicio Transportes @break
+                                                        @case(6) Servicio Recursos @break
+                                                    @endswitch
+                                                    - {{ $data->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <textarea class="form-control" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacionE" id="txtObservacionE"></textarea>
-                                            <label>Observacion</label>
-                                        </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Retencion en SubTotal</label>
+                                        <select class="form-control" name="txtRetencionE" id="txtRetencionE" placeholder="Seleccione">
+                                            <option value="1"> Si </option>
+                                            <option value="0"> No </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Restar en Utilidades</label>
+                                        <select class="form-control" name="txtUtilidadesE" id="txtUtilidadesE" placeholder="Seleccione">
+                                            <option value="1"> Si </option>
+                                            <option value="0"> No </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Observacion</label>
+                                        <textarea class="form-control" id="l38" rows="3" placeholder="Por favor coloque una observacion" name="txtObservacionE" id="txtObservacionE"></textarea>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-success btn-rounded ripple text-left">Guardar</button> 
-                        <button type="button" class="btn btn-danger btn-rounded ripple text-left" data-dismiss="modal">Cerrar</button>
-                    </div>
-                </form>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
             </div>
-        </div>
-    </div>
+        <!-- /.modal -->
+     
+        <div class="container-fluid">
+            <div class="page-title-head d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <h4 class="page-main-title m-0">Impuestos</h4>
+                </div>
 
-     <main class="main-wrapper clearfix">
-        <div class="row page-title clearfix">
-            <div class="page-title-left">
-                <b>
-                    <p class="page-title-description mr-0 d-none d-md-inline-block">Configuración / </p>
-                    <p class="page-title-description mr-0 d-none d-md-inline-block">General / </p>
-                    <p class="page-title-description mr-0 d-none d-md-inline-block">Impuestos </p>
-                </b>
-                
+                <div class="text-end">
+                    <ol class="breadcrumb m-0 py-0">
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Configuración</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">General</a></li>
+                        <li class="breadcrumb-item active">Impuestos</li>
+                    </ol>
+                </div>
             </div>
-            <div class="page-title-right d-none d-sm-inline-flex">
-                <ol class="breadcrumb">
-                    <button data-toggle="modal" data-target=".bs-modal-lg-primary" type="button" class="btn btn-sm btn-twitter ripple"><i class="social-icons list-icon">addme</i> Nuevo Impuesto</button>
-                </ol>
-            </div>
-        </div>
-        <!-- =================================== -->
-        <!-- Different data widgets ============ -->
-        <!-- =================================== -->
-        <div class="widget-list">
+
             <div class="row">
-                <div class="col-md-12 widget-holder">
-                    <div class="widget-bg">
-                        <div class="widget-heading clearfix">
-                            <h5>Listado de Impuestos</h5>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header justify-content-between">
+                            <h4 class="card-title">Listado de Impuestos</h4>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-modal">
+                                <i data-lucide="plus" class="bi align-middle fs-lg"></i> Nuevo
+                            </button>
                         </div>
-                        <!-- /.widget-heading -->
-                        <div class="widget-body clearfix">
-                            <table id="datatable" class="table table-sm table-responsive table-bordered">
-                                <thead>
-                                    <tr class="thead-inverse bg-primary">
-                                        <th class="text-center" width="100">ID</th>
-                                        <th>NOMBRE</th>
-                                        <th class="text-center" width="100">PORCENTAJE</th>
-                                        <th class="text-center" width="300">TIPO</th>
-                                        <th class="text-center" width="100">ESTADO</th>
-                                        <th class="text-center" width="150">ACCION</th>
+
+                        <div class="card-body">
+                            <!--<div class="alert alert-warning alert-dismissible fade show mb-4" role="alert">
+                                <strong>Note:</strong>
+                                This is a jQuery-based plugin, so you need to include jQuery for it to work.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>-->
+                            <table data-tables="basic" class="table table-bordered dt-responsive align-middle mb-0">
+                                <thead class="thead-sm text-uppercase fs-xxs">
+                                    <tr>
+                                        <th class="text-center" width="100">Id</th>
+                                        <th>Nombre</th>
+                                        <th class="text-center">Porcentaje</th>
+                                        <th>Tipo Impuesto</th>
+                                        <th>Tipo</th>
+                                        <th>Auto Retenedor (Impuesto)</th>
+                                        <th class="text-center">Retenedor (SubTotal)</th>
+                                        <th class="text-center">Restar Utilidades</th>
+                                        <th class="text-center" width="100">Estado</th>
+                                        <th class="text-center" width="100">Accion</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -282,58 +287,99 @@
                                             <input type="hidden" id="txt_porcen_tbl_{{ $data->id }}" value="{{ $data->percentage }}">
                                             <input type="hidden" id="txt_type_tbl_{{ $data->id }}" value="{{ $data->typeTaxes }}">
                                             <input type="hidden" id="txt_IdType_tbl_{{ $data->id }}" value="{{ $data->idType }}">
+                                            <input type="hidden" id="txt_utility_tbl_{{ $data->id }}" value="{{ $data->utility }}">
+                                            <input type="hidden" id="txt_auto_tbl_{{ $data->id }}" value="{{ $data->autoRetencion }}">
+                                            <input type="hidden" id="txt_retencion_tbl_{{ $data->id }}" value="{{ $data->retencion }}">
                                             <input type="hidden" id="txt_comment_tbl_{{ $data->id }}" value="{{ $data->comment }}">
                                             <td class="text-center">{{ str_pad($data->id, 3, 0, STR_PAD_LEFT) }}</td>
                                             <td>{{ $data->name }}</td>
                                             <td class="text-center">{{ $data->percentage }}%</td>
-                                            <td class="text-center">
+                                            <td>
                                                 @switch($data->typeTaxes)
-                                                    @case(1) 
-                                                        Servicio -- 
-                                                        @foreach($typeServ as $serv)
-                                                            @if($serv->id == $data->idType)
-                                                                {{ $serv->name }}
-                                                            @endif
-                                                        @endforeach
-                                                    @break
-                                                    @case(2) Factura -- 
-                                                        @foreach($typeInvo as $invo)
-                                                            @if($invo->id == $data->idType)
-                                                                {{ $invo->name }}
-                                                            @endif
-                                                        @endforeach
-                                                    @break
-                                                    @case(3) Adicional -- 
-                                                        @foreach($typeAddi as $addi)
-                                                            @if($addi->id == $data->idType)
-                                                                {{ $addi->name }}
-                                                            @endif
-                                                        @endforeach
-                                                    @break
-                                                    @case(4) Compra 
-                                                        @foreach($typeBuy as $bou)
-                                                            @if($bou->id == $data->idType)
-                                                                {{ $bou->name }}
-                                                            @endif
-                                                        @endforeach
-                                                    @break
+                                                    @case(1) Servicio @break
+                                                    @case(2) Factura @break
+                                                    @case(3) Adicional @break
+                                                    @case(4) Compra @break
+                                                    @case(5) Servicio Transportes @break
+                                                    @case(6) Servicio Recursos @break
                                                 @endswitch
                                             </td>
-                                            <td class="text-center">
-                                                @if($data->state == 1)
-                                                    <span class="badge badge-success py-1 px-2">Activo</span>
-                                                @else
-                                                    <span class="badge badge-info py-1 px-2">Inactivo</span>
+                                            <td>
+                                                @if($data->idType == -1)
+                                                    @switch($data->typeTaxes)
+                                                        @case(1) Todos los Servicios @break
+                                                        @case(2) Todas las Facturas @break
+                                                        @case(3) Todos Adicionales @break
+                                                        @case(4) Compra -- Todas las Compras @break
+                                                        @case(5) Todos los Transportes @break
+                                                        @case(6) Todos los Recursos @break
+                                                    @endswitch
+                                                @else 
+                                                    @switch($data->typeTaxes)
+                                                        @case(1) 
+                                                            @foreach($typeServ as $serv)
+                                                                @if($serv->id == $data->idType)
+                                                                    {{ $serv->name }}
+                                                                @endif
+                                                            @endforeach
+                                                        @break
+                                                        @case(2)
+                                                            @foreach($typeInvo as $invo)
+                                                                @if($invo->id == $data->idType)
+                                                                    {{ $invo->name }}
+                                                                @endif
+                                                            @endforeach
+                                                        @break
+                                                        @case(4)
+                                                            @foreach($typeBuy as $bou)
+                                                                @if($bou->id == $data->idType)
+                                                                    {{ $bou->name }}
+                                                                @endif
+                                                            @endforeach
+                                                        @break
+                                                        @case(5) Transporte @break
+                                                        @case(6) Recurso @break
+                                                    @endswitch
                                                 @endif
                                             </td>
                                             <td class="text-center">
-                                                <button class="btn btn-circle btn-sm btn-outline-primary" onclick="getData({{$data->id}})" data-toggle="modal" data-target=".bs-modal-lg-primary-edit"><i class="material-icons md-18">mode_edit</i></button>
-                                                <button class="btn btn-circle btn-sm btn-outline-danger" onclick="deleteData({{$data->id}})"><i class="material-icons md-18">clear</i></button>
-                                                @if($data->state == 1)
-                                                    <button class="btn btn-circle btn-sm btn-outline-info" onclick="disableData({{$data->id}},2)"><i class="fa fa-thumbs-o-down"></i></button>
+                                                @foreach($datas as $dt)
+                                                    @if($dt->id == $data->autoRetencion) 
+                                                        {{ $dt->name }} 
+                                                    @endif
+                                                @endforeach
+                                            </td>
+                                            <td class="text-center">
+                                                @if($data->retencion == 0) 
+                                                    <span class="badge badge-label badge-soft-warning">No</span>
                                                 @else
-                                                    <button class="btn btn-circle btn-sm btn-outline-success" onclick="disableData({{$data->id}},1)"><i class="fa fa-thumbs-o-up"></i></button>
+                                                    <span class="badge badge-label badge-soft-primary">Si</span>
                                                 @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if($data->utility == 0) 
+                                                    <span class="badge badge-label badge-soft-warning">No</span>
+                                                @else
+                                                    <span class="badge badge-label badge-soft-primary">Si</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if($data->state == 1)
+                                                    <span class="badge badge-label badge-soft-success">Activo</span>
+                                                @else
+                                                    <span class="badge badge-label badge-soft-danger">Inactivo</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="d-flex justify-content-center gap-1">
+                                                    @if($data->state == 1)
+                                                        <a data-bs-placement="top" title="Editar" onclick="getData({{$data->id}})" class="text-primary cursor_pointer" data-bs-toggle="modal" data-bs-target="#edit-modal"> <i class="fa-regular fa-pen-to-square"></i> </a>
+                                                        <a data-bs-placement="top" title="Desactivar" onclick="disableData({{$data->id}},2)" class="text-danger cursor_pointer"> <i class="fa-regular fa-thumbs-down"></i> </a>
+                                                    @else
+                                                        <a data-bs-placement="top" title="Eliminar" onclick="deleteData({{$data->id}})" class="text-danger cursor_pointer"> <i class="fa-solid fa-trash-can"></i> </a>
+                                                        <a data-bs-placement="top" title="Activar" onclick="disableData({{$data->id}},1)" class="text-success cursor_pointer"> <i class="fa-regular fa-thumbs-up"></i> </a>
+                                                    @endif
+                                                </div>
                                             </td>
                                             <form id="form_delete_{{ $data->id }}" method="POST" action="{{ route('conf_taxe_delete') }}">
                                                 {{ csrf_field() }}
@@ -349,20 +395,30 @@
                                 </tbody>
                             </table>
                         </div>
-                        <!-- /.widget-body -->
+                        <!-- end card-body-->
                     </div>
-                    <!-- /.widget-bg -->
+                    <!-- end card-->
                 </div>
-                <!-- /.widget-holder -->
             </div>
-            <!-- /.row -->
         </div>
-        <!-- /.widget-list -->
-    </main>
+        <!-- container -->
+
+    </div>
+        
 @endsection
 
 @section('content-script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.15/js/jquery.dataTables.min.js"></script>
+    <!-- Jquery for Datatables-->
+    <script src="{{ asset('src/plugins/jquery/jquery.min.js') }}"></script>
+
+    <!-- Datatables js -->
+    <script src="{{ asset('src/plugins/datatables/dataTables.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/dataTables.bootstrap5.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/dataTables.responsive.min.js') }}"></script>
+    <script src="{{ asset('src/plugins/datatables/responsive.bootstrap5.min.js') }}"></script>
+
+    <!-- Page js -->
+    <script src="{{ asset('src/js/pages/datatables-basic.js') }}"></script>
 
     <script type="text/javascript">
         document.getElementById("li_inicio").classList.remove("active");
@@ -432,6 +488,7 @@
             $('#txtNombreE').val($('#txt_name_tbl_'+id).val());
             $('#txtPorcentajeE').val($('#txt_porcen_tbl_'+id).val());
             $('#txtTipoImpuestoE').val($('#txt_type_tbl_'+id).val());
+            $('#txtUtilidadesE').val($('#txt_utility_tbl_'+id).val());
             $('#txtTipoServicioE').val('');
             $('#txtTipoFacturaE').val('');
             $('#txtTipoAdicionalE').val('');
@@ -450,9 +507,8 @@
                     $('#txtTipoCompraE').val($('#txt_IdType_tbl_'+id).val());
                 break;
             }
-
-
-            document.getElementById("txtNombreE").focus();
+            $('#txtAutoRetenedorE').val($('#txt_auto_tbl_'+id).val());
+            $('#txtRetencionE').val($('#txt_retencion_tbl_'+id).val());
             $('#txtObservacionE').val($('#txt_comment_tbl_'+id).val());
         }
     </script>

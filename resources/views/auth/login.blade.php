@@ -1,64 +1,72 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>ServiCost | AGH</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="lcsalazar" />
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="{{ asset('src/images/favicon.png') }}" />
+        <!-- Theme Config Js -->
+        <script src="{{ asset('src/js/config.js') }}"></script>
 
-<head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/pace.min.js"></script>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/demo/favicon.png">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>Login</title>
-    <!-- CSS -->
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600%7CRoboto:400" rel="stylesheet" type="text/css">
-    <link href="{{ asset('assets/vendors/material-icons/material-icons.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('assets/vendors/mono-social-icons/monosocialiconsfont.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('assets/vendors/feather-icons/feather.css') }}" rel="stylesheet" type="text/css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.7.0/css/perfect-scrollbar.min.css" rel="stylesheet" type="text/css">
-    <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet" type="text/css">
-    <!-- Head Libs -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
-</head>
+        <!-- Vendor css -->
+        <link href="{{ asset('src/css/vendors.min.css') }}" rel="stylesheet" type="text/css" />
 
-<body class="body-bg-full profile-page">
-    <div id="wrapper" class="wrapper">
-        <div class="row container-min-full-height">
-            <div class="col-lg-8 p-3 login-left">
-                <div class="w-50">
-                    <h2 class="mb-4 text-center">Bienvenido de Vuelta!</h2>
-                    <form class="text-center" method="POST" action="{{ route('login') }}">
-                        @csrf
-                        <div class="form-group">
-                            <label class="text-muted" for="example-email">Correo</label>
-                            <input type="email" placeholder="email@email.com" class="form-control form-control-line" id="email" name="email">
+        <!-- App css -->
+        <link id="app-style" href="{{ asset('src/css/app.min.css') }}" rel="stylesheet" type="text/css" />
+    </head>
+
+    <body>
+        <div class="auth-box overflow-hidden align-items-center d-flex">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xxl-4 col-md-6 col-sm-8">
+                        <div class="card p-4">
+                            <div class="position-absolute top-0 end-0" style="width: 180px">
+                                <img src="{{ asset('src/images/auth-card-bg.svg') }}" class="auth-card-bg-img" alt="auth-card-bg" />
+                            </div>
+                            <div class="auth-brand text-center mb-4">
+                                <a href="index.html" class="logo-dark"> <img src="{{ asset('src/images/logo-black.png') }}" alt="dark logo" /> </a>
+                                <p class="text-muted w-lg-75 mt-3 mx-auto">Bienvenido de Vuelta!<br> Introduce tu correo electrónico y tu contraseña para continuar.</p>
+                            </div>
+                            <form method="POST" action="{{ route('login') }}">
+                                @csrf
+                                <div class="mb-3">
+                                    <label for="userEmail" class="form-label"> Correo <span class="text-danger">*</span> </label>
+                                    <div class="input-group">
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="userPassword" class="form-label"> Contraseña <span class="text-danger">*</span> </label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required />
+                                    </div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary fw-semibold py-2">Iniciar sesión</button>
+                                </div>
+                            </form>
+                            
                         </div>
-                        <div class="form-group">
-                            <label class="text-muted" for="example-password">Contraseña</label>
-                            <input type="password" placeholder="xxxxx" class="form-control form-control-line" id="password" name="password">
-                        </div>
-                        <!-- /.form-group -->
-                        <div class="form-group mr-b-20">
-                            <button class="btn btn-block btn-rounded btn-md btn-primary text-uppercase fw-600 ripple" type="submit">Iniciar sesión</button>
-                        </div>
-                    </form>
-                    <!-- /form -->
+
+                        <p class="text-center text-muted mt-4 mb-0">
+                            Copyright @ {{ date('Y') }} | <b>AGH</b> | Hecho con el <span class="fa fa-heart text-danger"></span> by <a target="new" href="https://lcsalazar.com/">lcsalazar</a>
+                        </p>
+                    </div>
                 </div>
-                <!-- /.w-75 -->
             </div>
-            <div class="col-lg-4 login-right d-lg-flex d-none pos-fixed pos-right text-inverse container-min-full-height" style="background-image: url(assets/img/site-bg-small.jpg)">
-                <div class="login-content px-3 w-75 text-center">
-                </div>
-                <!-- /.login-content -->
-            </div>
-            <!-- /.login-right -->
         </div>
-        <!-- /.row -->
-    </div>
-    <!-- /.wrapper -->
-    <!-- Scripts -->
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <script src="{{ asset('assets/js/material-design.js') }}"></script>
-</body>
 
+        <!-- end auth-fluid-->
+        <!-- Vendor js -->
+        <script src="{{ asset('src/js/vendors.min.js') }}"></script>
+
+        <!-- App js -->
+        <script src="{{ asset('src/js/app.js') }}"></script>
+
+    </body>
 </html>

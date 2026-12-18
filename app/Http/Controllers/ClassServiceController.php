@@ -9,7 +9,7 @@ class ClassServiceController extends Controller
 {
     public function __construct(){ $this->middleware('auth'); }
     public function index(){
-        $datas =  ClassService::all();
+        $datas =  ClassService::where('isVisible',1)->get();
         return view('configuration.classService', compact('datas'));
     }
     public function store(Request $request){   
@@ -31,7 +31,10 @@ class ClassServiceController extends Controller
     public function destroy(Request $request){
         $id = $request->txtIdD;
         $data = ClassService::find($id);
-        $data->delete();
+        $data->isVisible = 0;
+        $data->user_id_visible = auth()->user()->id;
+        $data->save();
+        //$data->delete();
         return redirect()->route('conf_classservice_inicio')->with('flash','Dato eliminado con exito');
     }
     public function change(Request $request){

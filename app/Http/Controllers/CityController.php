@@ -9,7 +9,7 @@ class CityController extends Controller
 {
     public function __construct(){ $this->middleware('auth'); }
     public function index(){
-        $datas =  City::all();
+        $datas =  City::where('isVisible',1)->get();
         return view('configuration.city', compact('datas'));
     }
     public function store(Request $request){   
@@ -31,7 +31,9 @@ class CityController extends Controller
     public function destroy(Request $request){
         $id = $request->txtIdD;
         $data = City::find($id);
-        $data->delete();
+        $data->isVisible = 0;
+        $data->user_id_visible = auth()->user()->id;
+        $data->save();
         return redirect()->route('conf_city_inicio')->with('flash','Dato eliminado con exito');
     }
     public function change(Request $request){

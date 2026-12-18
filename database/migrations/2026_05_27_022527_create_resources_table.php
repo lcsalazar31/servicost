@@ -22,6 +22,8 @@ return new class extends Migration
             $table->text('isTransport')->nullable();
             $table->text('isAdministrative')->nullable();
             $table->integer('state')->default(1);
+            $table->integer('isVisible')->default(1);
+            $table->integer('user_id_visible');
             $table->timestamps();
         });
     }

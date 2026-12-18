@@ -19,6 +19,11 @@ return new class extends Migration
             $table->integer('idType');
             $table->text('comment')->nullable();
             $table->integer('state')->default(1);
+            $table->integer('isVisible')->default(1);
+            $table->integer('user_id_visible');
+            $table->integer('utility')->default(0);
+            $table->integer('autoTetencion')->default(0);
+            $table->integer('retencion')->default(0);
             $table->timestamps();
         });
     }

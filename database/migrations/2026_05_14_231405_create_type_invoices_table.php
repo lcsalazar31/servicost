@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('comment')->nullable();
             $table->integer('state')->default(1);
+            $table->integer('isVisible')->default(1);
+            $table->integer('user_id_visible');
             $table->timestamps();
         });
     }
